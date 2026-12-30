@@ -28,11 +28,11 @@ $customization = $themeCustomizationRepository->findOneWhere([
             v-pre>
             <div>
                 <img 
-                    width="660"
-                    height="383"
-                    src="https://chemnox.in/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-07-at-7.09.18-PM-1-770x447.jpeg"
-                    alt="Chemnox"
-                    class=" block">
+                    width="220"
+                    src="{{ asset('images/chemnox-logo.png') }}"
+                    alt="Chemnox Crop Science"
+                    style="max-width:220px;height:auto;border-radius:8px;background:#fff;padding:10px 14px;"
+                    class="block">
             </div>
         </div>
         <!-- For Desktop View -->

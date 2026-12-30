@@ -23,6 +23,7 @@ class ProductController extends Controller
     public function index(Request $request): JsonResponse
     {
         $products = $this->productRepository
+            ->where('visible_for_sales', true)
             ->orderBy('id', 'desc')
             ->paginate($request->get('per_page', 50));
 
@@ -50,8 +51,11 @@ class ProductController extends Controller
         }
 
         $products = $this->productRepository
-            ->where('name', 'like', "%{$query}%")
-            ->orWhere('sku', 'like', "%{$query}%")
+            ->where('visible_for_sales', true)
+            ->where(function ($q) use ($query) {
+                $q->where('name', 'like', "%{$query}%")
+                    ->orWhere('sku', 'like', "%{$query}%");
+            })
             ->limit(20)
             ->get();
 

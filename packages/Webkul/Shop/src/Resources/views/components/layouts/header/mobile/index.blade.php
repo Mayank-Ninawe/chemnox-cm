@@ -27,7 +27,7 @@ $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlis
                 aria-label="@lang('shop::app.components.layouts.header.mobile.bagisto')">
                 <img
                     class="block"
-                    src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
+                    src="{{ core()->getCurrentChannel()->logo_url ?? asset('images/chemnox-logo.png') }}"
                     alt="{{ config('app.name') }}"
                     width="131"
                     height="29">
@@ -93,7 +93,7 @@ $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlis
                     <div class="flex items-center justify-between">
                         <a href="{{ route('shop.home.index') }}">
                             <img
-                                src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
+                                src="{{ core()->getCurrentChannel()->logo_url ?? asset('images/chemnox-logo.png') }}"
                                 alt="{{ config('app.name') }}"
                                 width="131"
                                 height="29"
@@ -315,11 +315,13 @@ $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlis
                     const stored = localStorage.getItem('categories');
 
                     if (stored) {
-                        this.categories = JSON.parse(stored);
-                        this.isLoading = false;
-                        return;
-                    }
+                        const parsed = JSON.parse(stored);
 
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            this.categories = parsed;
+                            this.isLoading = false;
+                        }
+                    }
                 } catch (e) {}
 
                 this.getCategories();

@@ -16,7 +16,9 @@ class GtinController extends Controller
 
         if (! $gtin) {
             // Fallback: try searching products by SKU
-            $product = Product::where('sku', $code)->first();
+            $product = Product::where('sku', $code)
+                ->where('visible_for_sales', true)
+                ->first();
             if ($product) {
                 return response()->json([
                     'found' => true,

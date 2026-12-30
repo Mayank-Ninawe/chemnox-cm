@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, Text, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppButton, Card, Field } from '../components/ui';
 import { useAuthStore } from '../store/authStore';
@@ -35,7 +35,7 @@ export function LoginScreen() {
         >
           <View style={{ gap: 16 }}>
             <View style={{ paddingTop: spacing.sm }}>
-              <Text style={{ color: colors.primary, fontSize: 34, fontWeight: '900' }}>Chemnox</Text>
+              <Image source={require('../../assets/chemnox-logo.png')} style={{ width: 220, height: 92, alignSelf: 'center' }} resizeMode="contain" />
               <Text style={{ color: colors.muted, marginTop: 6 }}>Sales and field force automation</Text>
             </View>
             <Card>

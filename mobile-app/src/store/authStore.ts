@@ -6,7 +6,7 @@ import type { User } from '../types';
 const TOKEN_KEY = 'chemnox.token';
 const USER_KEY = 'chemnox.user';
 const BASE_URL_KEY = 'chemnox.apiBaseUrl';
-const DEFAULT_API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'https://chemnox.in/new/public';
+const DEFAULT_API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'https://app.chemnox.in';
 
 type LoginPayload = {
   token: string;

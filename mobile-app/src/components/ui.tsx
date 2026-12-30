@@ -108,7 +108,7 @@ export const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
   button: { minHeight: 46, borderRadius: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.lg, borderWidth: 1 },
   button_primary: { backgroundColor: colors.primary, borderColor: colors.primary },
-  button_secondary: { backgroundColor: '#eefdfb', borderColor: '#99f6e4' },
+  button_secondary: { backgroundColor: '#F3F0FA', borderColor: '#C7BBE6' },
   button_danger: { backgroundColor: colors.danger, borderColor: colors.danger },
   button_ghost: { backgroundColor: 'transparent', borderColor: colors.line },
   buttonDisabled: { opacity: 0.55 },

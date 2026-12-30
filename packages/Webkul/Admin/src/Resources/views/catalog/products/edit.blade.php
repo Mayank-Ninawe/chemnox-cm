@@ -153,6 +153,38 @@
                 {!! view_render_event("bagisto.admin.catalog.product.edit.form.column_{$column}.before", ['product' => $product]) !!}
 
                 <div class="flex flex-col gap-2 {{ $column == 1 ? 'flex-1 max-xl:flex-auto' : 'w-[360px] max-w-full max-sm:w-full' }}">
+                    @if ($column == 2)
+                        <div class="box-shadow rounded bg-white p-4 dark:bg-gray-900">
+                            <p class="mb-3 text-base font-semibold text-gray-800 dark:text-white">
+                                Visibility for Sales
+                            </p>
+
+                            <div class="flex items-center gap-6">
+                                <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                                    <input
+                                        type="radio"
+                                        name="visible_for_sales"
+                                        value="1"
+                                        class="h-4 w-4 accent-[#2E2157]"
+                                        {{ old('visible_for_sales', $product->visible_for_sales ?? 1) ? 'checked' : '' }}
+                                    />
+                                    <span>Yes</span>
+                                </label>
+
+                                <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                                    <input
+                                        type="radio"
+                                        name="visible_for_sales"
+                                        value="0"
+                                        class="h-4 w-4 accent-[#2E2157]"
+                                        {{ ! old('visible_for_sales', $product->visible_for_sales ?? 1) ? 'checked' : '' }}
+                                    />
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+                    @endif
+
                     @foreach ($groups as $group)
                         @php $customAttributes = $product->getEditableAttributes($group); @endphp
 

@@ -78,4 +78,10 @@ return [
         'client_secret' => env('GITHUB_CLIENT_SECRET'),
         'redirect' => env('GITHUB_CALLBACK_URL'),
     ],
+
+    'dollar_connect' => [
+        'base_url' => env('DOLLAR_CONNECT_BASE_URL', 'https://dollarconnect.in/api/v1/bundle'),
+        'api_key' => env('DOLLAR_CONNECT_API_KEY'),
+        'timeout' => (int) env('DOLLAR_CONNECT_TIMEOUT', 30),
+    ],
 ];

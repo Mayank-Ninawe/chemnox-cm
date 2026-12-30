@@ -217,7 +217,11 @@ class OrderController extends Controller
     private function syncOrderItems(Order $order, array $items): void
     {
         foreach ($items as $item) {
-            $product = Product::find($item['product_id']);
+            $product = Product::where('visible_for_sales', true)->find($item['product_id']);
+
+            if (! $product) {
+                continue;
+            }
             $itemTotal = $item['qty'] * $item['price'];
 
             OrderItem::create([

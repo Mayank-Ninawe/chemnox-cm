@@ -34,6 +34,7 @@ class Product extends Model implements ProductContract
         'attribute_family_id',
         'sku',
         'parent_id',
+        'visible_for_sales',
     ];
 
     /**
@@ -41,6 +42,7 @@ class Product extends Model implements ProductContract
      */
     protected $casts = [
         'additional' => 'array',
+        'visible_for_sales' => 'boolean',
     ];
 
     /**

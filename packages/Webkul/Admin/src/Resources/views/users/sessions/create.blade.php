@@ -15,8 +15,8 @@
                 />
             @else
                 <img
-                    class="w-max" 
-                    src="{{ bagisto_asset('images/logo.svg') }}"
+                    class="h-14 w-auto rounded bg-white px-2 py-1"
+                    src="{{ asset('images/chemnox-logo.png') }}"
                     alt="{{ config('app.name') }}"
                 />
             @endif
