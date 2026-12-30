@@ -1,0 +1,21 @@
+{
+    "name": "webkul/order-approval",
+    "description": "Order Approval Workflow Module for Chemnox",
+    "type": "bagisto-package",
+    "license": "MIT",
+    "require": {
+        "php": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkul\\OrderApproval\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\OrderApproval\\Providers\\OrderApprovalServiceProvider"
+            ]
+        }
+    }
+}

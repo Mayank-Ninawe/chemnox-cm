@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'payments' => 'Payments',
+    'payment' => 'Payment',
+    'record-payment' => 'Record Payment',
+    'payment-mode' => 'Payment Mode',
+    'cash' => 'Cash',
+    'upi' => 'UPI',
+    'bank_transfer' => 'Bank Transfer',
+    'bank-transfer' => 'Bank Transfer',
+    'amount' => 'Amount',
+    'reference-no' => 'Reference No.',
+    'payment-date' => 'Payment Date',
+    'notes' => 'Notes',
+    'order' => 'Order',
+    'shop' => 'Shop',
+    'collected-by' => 'Collected By',
+    'save-payment' => 'Save Payment',
+    'payment-created' => 'Payment recorded successfully',
+    'dealer-ledger' => 'Dealer Ledger',
+    'outstanding' => 'Outstanding',
+    'total-paid' => 'Total Paid',
+    'no-eligible-orders' => 'No eligible orders found. Orders from shop dealers must have a linked shop.',
+];

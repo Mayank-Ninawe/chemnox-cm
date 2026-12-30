@@ -1,0 +1,21 @@
+{
+    "name": "webkul/payment-collection",
+    "description": "Payment & Collection Tracking Module for Chemnox",
+    "type": "bagisto-package",
+    "license": "MIT",
+    "require": {
+        "php": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkul\\PaymentCollection\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\PaymentCollection\\Providers\\PaymentCollectionServiceProvider"
+            ]
+        }
+    }
+}

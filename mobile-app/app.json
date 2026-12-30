@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Chemnox Field Force",
+    "slug": "chemnox",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "in.chemnox.fieldforce",
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow Chemnox to access your camera to capture proof images.",
+          "photosPermission": "Allow Chemnox to access your photos to attach proof images."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Chemnox to access your camera for scanning and photos."
+        }
+      ]
+    ],
+    "scheme": "chemnox",
+    "extra": {
+      "eas": {
+        "projectId": "048dab96-cc28-403c-9655-dcbe8be6b288"
+      }
+    },
+    "owner": "mnkkalbhors-team"
+  }
+}

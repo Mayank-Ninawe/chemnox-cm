@@ -1,0 +1,21 @@
+{
+    "name": "webkul/shop-management",
+    "description": "Shop/Dealer & Visit Tracking Module for Chemnox",
+    "type": "bagisto-package",
+    "license": "MIT",
+    "require": {
+        "php": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkul\\ShopManagement\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\ShopManagement\\Providers\\ShopManagementServiceProvider"
+            ]
+        }
+    }
+}

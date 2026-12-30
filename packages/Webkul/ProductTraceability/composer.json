@@ -1,0 +1,22 @@
+{
+    "name": "webkul/product-traceability",
+    "description": "Product Batch Traceability, QR Code, and Public Product Information for Chemnox",
+    "type": "bagisto-package",
+    "license": "MIT",
+    "require": {
+        "php": "^8.0",
+        "simplesoftwareio/simple-qrcode": "^4.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkul\\ProductTraceability\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\ProductTraceability\\Providers\\ProductTraceabilityServiceProvider"
+            ]
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "name": "webkul/field-force-reports",
+    "description": "Field Force Reports & Analytics for Chemnox",
+    "type": "bagisto-package",
+    "license": "MIT",
+    "require": {
+        "php": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkul\\FieldForceReports\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\FieldForceReports\\Providers\\FieldForceReportsServiceProvider"
+            ]
+        }
+    }
+}

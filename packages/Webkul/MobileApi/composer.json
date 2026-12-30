@@ -1,0 +1,21 @@
+{
+    "name": "webkul/mobile-api",
+    "description": "Mobile REST API for Chemnox Field Force",
+    "type": "bagisto-package",
+    "license": "MIT",
+    "require": {
+        "php": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkul\\MobileApi\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\MobileApi\\Providers\\MobileApiServiceProvider"
+            ]
+        }
+    }
+}

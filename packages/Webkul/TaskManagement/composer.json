@@ -1,0 +1,21 @@
+{
+    "name": "webkul/task-management",
+    "description": "Task Management Package",
+    "authors": [
+        {
+            "name": "Webkul"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Webkul\\TaskManagement\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\TaskManagement\\Providers\\TaskManagementServiceProvider"
+            ]
+        }
+    }
+}

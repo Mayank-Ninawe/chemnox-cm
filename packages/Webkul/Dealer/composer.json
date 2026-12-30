@@ -1,0 +1,21 @@
+{
+    "name": "webkul/dealer",
+    "description": "Dealer B2B Portal Module for Chemnox",
+    "type": "bagisto-package",
+    "license": "MIT",
+    "require": {
+        "php": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkul\\Dealer\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\Dealer\\Providers\\DealerServiceProvider"
+            ]
+        }
+    }
+}

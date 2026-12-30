@@ -1,0 +1,31 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('orders', function (Blueprint $table) {
+            $table->unsignedInteger('approved_by')->nullable()->after('status');
+            $table->timestamp('approved_at')->nullable()->after('approved_by');
+            $table->timestamp('rejected_at')->nullable()->after('approved_at');
+            $table->text('rejection_reason')->nullable()->after('rejected_at');
+
+            $table->foreign('approved_by')
+                ->references('id')
+                ->on('admins')
+                ->onDelete('set null');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('orders', function (Blueprint $table) {
+            $table->dropForeign(['approved_by']);
+            $table->dropColumn(['approved_by', 'approved_at', 'rejected_at', 'rejection_reason']);
+        });
+    }
+};

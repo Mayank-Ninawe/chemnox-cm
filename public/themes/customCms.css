@@ -1,0 +1,767 @@
+/* About Us Page */
+.chemnox-about{
+    max-width:980px;
+    margin:0 auto;
+    padding:20px;
+    color:#2c3e50;
+    font-family:Arial,sans-serif;
+    line-height:1.7;
+}
+
+/* Hero Section */
+.chemnox-about .about-hero{
+    background:#eef7ea;
+    border-radius:8px;
+    text-align:center;
+    padding:70px 20px;
+    margin-bottom:80px;
+}
+
+.chemnox-about .about-hero h1{
+    margin:0 0 15px;
+    font-size:42px;
+    font-weight:700;
+    color:#2c3e50;
+}
+
+.chemnox-about .hero-subtitle{
+    font-size:16px;
+    color:#666;
+    margin:0;
+}
+
+/* Sections */
+.chemnox-about .section-container,
+.chemnox-about .strengths-container{
+    margin:80px 0;
+}
+
+.chemnox-about .section-title{
+    position:relative;
+    display:inline-block;
+    font-size:32px;
+    font-weight:700;
+    color:#2c3e50;
+    margin-bottom:40px;
+}
+
+.chemnox-about .section-title:after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-12px;
+    width:90px;
+    height:3px;
+    background:#2ecc40;
+}
+
+/* Two Column */
+.chemnox-about .two-column{
+    display:flex;
+    align-items:center;
+    gap:60px;
+}
+
+.chemnox-about .two-column > div{
+    flex:1;
+}
+
+.chemnox-about .two-column p{
+    color:#555;
+    margin-bottom:18px;
+}
+
+/* Image */
+.chemnox-about .about-image img{
+    width:100%;
+    border-radius:8px;
+    display:block;
+}
+
+/* Mission & Vision */
+.chemnox-about .mv-cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+
+.chemnox-about .mv-card{
+    background:#fff;
+    border-top:3px solid #2ecc40;
+    border-radius:8px;
+    padding:30px;
+    box-shadow:0 4px 18px rgba(0,0,0,.08);
+}
+
+.chemnox-about .mv-card h3{
+    margin:0 0 15px;
+    font-size:22px;
+    color:#2c3e50;
+}
+
+.chemnox-about .mv-card p{
+    margin:0;
+    color:#666;
+}
+
+/* Services */
+.chemnox-about .services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:35px;
+}
+
+.chemnox-about .service-card{
+    background:#fff;
+    padding:20px 15px;
+    text-align:center;
+    border-left:3px solid #2ecc40;
+    border-radius:8px;
+    box-shadow:0 3px 12px rgba(0,0,0,.06);
+}
+
+.chemnox-about .service-icon{
+    margin-bottom:12px;
+}
+
+.chemnox-about .service-icon img{
+    width:22px;
+    height:22px;
+    display:block;
+    margin:auto;
+}
+
+.chemnox-about .service-card h4{
+    font-size:18px;
+    margin:0 0 10px;
+    color:#2c3e50;
+    line-height:1.3;
+}
+
+.chemnox-about .service-card p{
+    font-size:13px;
+    color:#666;
+    margin:0;
+    line-height:1.6;
+}
+
+/* Strengths */
+.chemnox-about .strengths-container{
+    background:#f4f4f4;
+    border-radius:8px;
+    padding:70px 50px;
+}
+
+.chemnox-about .strengths-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.chemnox-about .strength-item{
+    background:#fff;
+    padding:22px;
+    border-radius:8px;
+    box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+
+.chemnox-about .strength-item h4{
+    margin:0 0 15px;
+    padding-bottom:10px;
+    border-bottom:2px solid #d8f0db;
+    font-size:18px;
+}
+
+.chemnox-about .strength-item p{
+    font-size:14px;
+    color:#666;
+    margin:0;
+}
+
+/* Sustainability */
+.chemnox-about .sustainability-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-top:35px;
+}
+
+.chemnox-about .sustainability-item{
+    background:#fff;
+    border:1px solid #eee;
+    border-radius:8px;
+    text-align:center;
+    padding:25px 20px;
+}
+
+.chemnox-about .sustainability-icon{
+    margin-bottom:12px;
+}
+
+.chemnox-about .sustainability-icon img{
+    width:20px;
+    height:20px;
+    display:block;
+    margin:auto;
+}
+
+.chemnox-about .sustainability-item h4{
+    margin:0 0 10px;
+    font-size:18px;
+}
+
+.chemnox-about .sustainability-item p{
+    margin:0;
+    font-size:14px;
+    color:#666;
+}
+
+/* Why Choose */
+.chemnox-about .why-choose-list{
+    max-width:700px;
+    margin:40px auto 0;
+}
+
+.chemnox-about .why-item{
+    background:#f7f7f7;
+    border-radius:6px;
+    padding:16px 20px 16px 55px;
+    margin-bottom:15px;
+    position:relative;
+}
+
+.chemnox-about .why-item:before{
+    content:"✓";
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#2ecc40;
+    color:#fff;
+    text-align:center;
+    line-height:22px;
+    font-size:12px;
+}
+
+/* Promise */
+.chemnox-about .promise-container{
+    background:#e7f5e8;
+    border-radius:8px;
+    text-align:center;
+    padding:60px 30px;
+    margin:80px 0;
+}
+
+.chemnox-about .promise-container h2{
+    margin:0 0 20px;
+    font-size:34px;
+}
+
+.chemnox-about .promise-container p{
+    max-width:700px;
+    margin:0 auto;
+    color:#555;
+}
+
+/* CTA */
+.chemnox-about .cta-section{
+    background:#2f455d;
+    border-radius:8px;
+    text-align:center;
+    color:#fff;
+    padding:80px 30px;
+}
+
+.chemnox-about .cta-section h2{
+    color:#fff;
+    margin-bottom:20px;
+}
+
+.chemnox-about .cta-button{
+    background:#2ecc40;
+    border:none;
+    color:#fff;
+    padding:12px 28px;
+    border-radius:4px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.chemnox-about .cta-button:hover{
+    background:#28b83b;
+}
+
+/* Mobile */
+@media (max-width:991px){
+
+    .chemnox-about .services-grid,
+    .chemnox-about .strengths-grid,
+    .chemnox-about .sustainability-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media (max-width:767px){
+
+    .chemnox-about{
+        padding:15px;
+    }
+
+    .chemnox-about .about-hero{
+        padding:40px 20px;
+        margin-bottom:50px;
+    }
+
+    .chemnox-about .about-hero h1{
+        font-size:28px;
+        line-height:1.3;
+    }
+
+    .chemnox-about .hero-subtitle{
+        font-size:14px;
+    }
+
+    .chemnox-about .section-container,
+    .chemnox-about .strengths-container{
+        margin:50px 0;
+    }
+
+    .chemnox-about .section-title{
+        font-size:26px;
+        margin-bottom:30px;
+    }
+
+    .chemnox-about .two-column{
+        flex-direction:column;
+        gap:25px;
+    }
+
+    .chemnox-about .mv-cards,
+    .chemnox-about .services-grid,
+    .chemnox-about .strengths-grid,
+    .chemnox-about .sustainability-grid{
+        grid-template-columns:1fr;
+        gap:15px;
+    }
+
+    .chemnox-about .mv-card,
+    .chemnox-about .service-card,
+    .chemnox-about .strength-item,
+    .chemnox-about .sustainability-item{
+        padding:20px;
+    }
+
+    .chemnox-about .strengths-container{
+        padding:30px 20px;
+    }
+
+    .chemnox-about .promise-container{
+        padding:40px 20px;
+    }
+
+    .chemnox-about .cta-section{
+        padding:50px 20px;
+    }
+}
+
+
+/* Privacy Policy */
+
+.privacy-policy-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    color: #333333;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.privacy-policy-page h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.privacy-policy-page h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #222222;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f1f1;
+}
+
+.privacy-policy-page h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #444444;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.privacy-policy-page p {
+    margin-bottom: 18px;
+}
+
+.privacy-policy-page ul {
+    margin: 15px 0 20px 25px;
+    padding: 0;
+}
+
+.privacy-policy-page li {
+    margin-bottom: 10px;
+}
+
+.privacy-policy-page strong {
+    color: #222222;
+    font-weight: 600;
+}
+
+.privacy-policy-page a {
+    color: #2d6cdf;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.privacy-policy-page a:hover {
+    text-decoration: underline;
+}
+
+.privacy-policy-page h2:first-of-type {
+    margin-top: 30px;
+}
+
+.privacy-policy-page p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .privacy-policy-page {
+        padding: 30px 15px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .privacy-policy-page h1 {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .privacy-policy-page h2 {
+        font-size: 24px;
+        margin-top: 30px;
+    }
+
+    .privacy-policy-page h3 {
+        font-size: 18px;
+    }
+
+    .privacy-policy-page ul {
+        margin-left: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .privacy-policy-page {
+        padding: 25px 12px;
+    }
+
+    .privacy-policy-page h1 {
+        font-size: 28px;
+    }
+
+    .privacy-policy-page h2 {
+        font-size: 22px;
+    }
+
+    .privacy-policy-page h3 {
+        font-size: 17px;
+    }
+
+    .privacy-policy-page li {
+        margin-bottom: 8px;
+    }
+}
+/* Terms and Conditions */
+.terms-conditions-page {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.terms-conditions-page .terms-header {
+    text-align: center;
+    background: linear-gradient(135deg, #0f766e, #15803d);
+    color: #fff;
+    padding: 60px 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+}
+
+.terms-conditions-page .terms-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    color: #fff;
+}
+
+.terms-conditions-page .terms-header p {
+    max-width: 750px;
+    margin: 0 auto 15px;
+    font-size: 18px;
+    line-height: 1.8;
+    opacity: 0.95;
+}
+
+.terms-conditions-page .terms-header span {
+    display: inline-block;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.terms-conditions-page .terms-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.terms-conditions-page .terms-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+.terms-conditions-page .terms-card h2 {
+    margin: 0 0 15px;
+    font-size: 24px;
+    color: #14532d;
+    font-weight: 600;
+    position: relative;
+    padding-left: 18px;
+}
+
+.terms-conditions-page .terms-card h2::before {
+    content: "";
+    width: 5px;
+    height: 24px;
+    background: #16a34a;
+    position: absolute;
+    left: 0;
+    top: 4px;
+    border-radius: 20px;
+}
+
+.terms-conditions-page .terms-card p {
+    color: #4b5563;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.terms-conditions-page .terms-card ul {
+    margin: 15px 0 0;
+    padding-left: 25px;
+}
+
+.terms-conditions-page .terms-card li {
+    margin-bottom: 12px;
+    color: #4b5563;
+    line-height: 1.8;
+}
+
+.terms-conditions-page .terms-card li::marker {
+    color: #16a34a;
+}
+
+@media (max-width: 768px) {
+
+    .terms-conditions-page {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    .terms-conditions-page .terms-header {
+        padding: 40px 25px;
+        border-radius: 15px;
+    }
+
+    .terms-conditions-page .terms-header h1 {
+        font-size: 34px;
+    }
+
+    .terms-conditions-page .terms-header p {
+        font-size: 16px;
+    }
+
+    .terms-conditions-page .terms-card {
+        padding: 22px;
+        border-radius: 12px;
+    }
+
+    .terms-conditions-page .terms-card h2 {
+        font-size: 20px;
+    }
+
+    .terms-conditions-page .terms-card p,
+    .terms-conditions-page .terms-card li {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .terms-conditions-page .terms-header {
+        padding: 35px 20px;
+    }
+
+    .terms-conditions-page .terms-header h1 {
+        font-size: 28px;
+    }
+
+    .terms-conditions-page .terms-card {
+        padding: 18px;
+    }
+
+    .terms-conditions-page .terms-card h2 {
+        font-size: 18px;
+    }
+}
+
+/* Delivery Policy */
+.delivery-information-page {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.delivery-information-page .delivery-header {
+    text-align: center;
+    background: linear-gradient(135deg, #0f766e, #15803d);
+    color: #ffffff;
+    padding: 60px 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+}
+
+.delivery-information-page .delivery-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    color: #ffffff;
+}
+
+.delivery-information-page .delivery-header p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.8;
+    opacity: 0.95;
+}
+
+.delivery-information-page .delivery-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.delivery-information-page .delivery-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+
+.delivery-information-page .delivery-card h2 {
+    margin: 0 0 15px;
+    font-size: 24px;
+    color: #14532d;
+    padding-left: 18px;
+    position: relative;
+}
+
+.delivery-information-page .delivery-card h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 5px;
+    height: 24px;
+    background: #16a34a;
+    border-radius: 10px;
+}
+
+.delivery-information-page .delivery-card p {
+    margin-bottom: 15px;
+    color: #4b5563;
+    line-height: 1.9;
+}
+
+.delivery-information-page .delivery-card ul {
+    padding-left: 25px;
+    margin: 15px 0;
+}
+
+.delivery-information-page .delivery-card li {
+    margin-bottom: 10px;
+    color: #4b5563;
+    line-height: 1.8;
+}
+
+.delivery-information-page .delivery-card li::marker {
+    color: #16a34a;
+}
+
+@media (max-width: 768px) {
+    .delivery-information-page {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    .delivery-information-page .delivery-header {
+        padding: 40px 25px;
+    }
+
+    .delivery-information-page .delivery-header h1 {
+        font-size: 34px;
+    }
+
+    .delivery-information-page .delivery-header p {
+        font-size: 16px;
+    }
+
+    .delivery-information-page .delivery-card {
+        padding: 22px;
+    }
+
+    .delivery-information-page .delivery-card h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .delivery-information-page .delivery-header h1 {
+        font-size: 28px;
+    }
+
+    .delivery-information-page .delivery-card {
+        padding: 18px;
+    }
+
+    .delivery-information-page .delivery-card h2 {
+        font-size: 18px;
+    }
+}
