@@ -1,0 +1,18 @@
+# Allow-list: only what the backend image needs is sent to Docker.
+*
+!apps/backend
+!infra/docker
+**/.env
+**/.env.*
+**/.git
+**/.DS_Store
+**/node_modules
+**/tests
+**/*.md
+**/*.hot
+apps/backend/vendor
+apps/backend/public/storage
+apps/backend/bootstrap/cache/*.php
+apps/backend/storage/installed
+apps/backend/storage/logs/*.log
+apps/backend/storage/framework/views/*.php
