@@ -1,116 +1,138 @@
+# Production-style stack. See README.md for the commands.
+name: chemnox
+
+x-backend: &backend
+  image: chemnox/backend:${IMAGE_TAG:-local}
+  build:
+    context: .
+    dockerfile: infra/docker/backend/Dockerfile
+    target: app
+  env_file: .env
+  environment: &backend-env
+    DB_CONNECTION: mysql
+    DB_HOST: mysql
+    DB_PORT: "3306"
+    REDIS_CLIENT: phpredis
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+    CACHE_STORE: redis
+    SESSION_DRIVER: redis
+    QUEUE_CONNECTION: redis
+    LOG_CHANNEL: stderr
+    # Only the mysql and setup services need these two.
+    DB_ROOT_PASSWORD: ""
+    ADMIN_PASSWORD: ""
+  volumes:
+    - storage:/var/www/html/storage
+  networks: [backend]
+  restart: unless-stopped
+
 services:
-    laravel.test:
-        build:
-            context: ./vendor/laravel/sail/runtimes/8.3
-            dockerfile: Dockerfile
-            args:
-                WWWGROUP: '${WWWGROUP}'
-        image: sail-8.3/app
-        extra_hosts:
-            - 'host.docker.internal:host-gateway'
-        ports:
-            - '${APP_PORT:-80}:80'
-            - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
-        environment:
-            WWWUSER: '${WWWUSER}'
-            LARAVEL_SAIL: 1
-            XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
-            XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
-            IGNITION_LOCAL_SITES_PATH: '${PWD}'
-        volumes:
-            - '.:/var/www/html'
-        networks:
-            - sail
-        depends_on:
-            - mysql
-            - redis
-            - elasticsearch
-            - kibana
-            - mailpit
-    mysql:
-        image: 'mysql/mysql-server:8.0'
-        ports:
-            - '${FORWARD_DB_PORT:-3306}:3306'
-        environment:
-            MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
-            MYSQL_ROOT_HOST: '%'
-            MYSQL_DATABASE: '${DB_DATABASE}'
-            MYSQL_USER: '${DB_USERNAME}'
-            MYSQL_PASSWORD: '${DB_PASSWORD}'
-            MYSQL_ALLOW_EMPTY_PASSWORD: 1
-        volumes:
-            - 'sail-mysql:/var/lib/mysql'
-            - './vendor/laravel/sail/database/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh'
-        networks:
-            - sail
-        healthcheck:
-            test:
-                - CMD
-                - mysqladmin
-                - ping
-                - '-p${DB_PASSWORD}'
-            retries: 3
-            timeout: 5s
-    redis:
-        image: 'redis:alpine'
-        ports:
-            - '${FORWARD_REDIS_PORT:-6379}:6379'
-        volumes:
-            - 'sail-redis:/data'
-        networks:
-            - sail
-        healthcheck:
-            test:
-                - CMD
-                - redis-cli
-                - ping
-            retries: 3
-            timeout: 5s
-    elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
-        ports:
-            - '9200:9200'
-            - '9300:9300'
-        environment:
-            - xpack.security.enabled=false
-            - discovery.type=single-node
-            - bootstrap.memory_lock=true
-            - "ES_JAVA_OPTS=-Xms256m -Xmx256m"
-        ulimits:
-            memlock:
-                soft: -1
-                hard: -1
-            nofile:
-                soft: 65536
-                hard: 65536
-        volumes:
-            - 'sail-elasticsearch:/var/lib/elasticsearch/data'
-        networks:
-            - sail
-    kibana:
-        image: docker.elastic.co/kibana/kibana:7.17.0
-        ports:
-            - 5601:5601
-        environment:
-            ELASTICSEARCH_HOSTS: 'http://elasticsearch:9200'
-        networks:
-            - sail
-        depends_on:
-            - elasticsearch
-    mailpit:
-        image: 'axllent/mailpit:latest'
-        ports:
-            - '${FORWARD_MAILPIT_PORT:-1025}:1025'
-            - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025'
-        networks:
-            - sail
+  web:
+    image: chemnox/web:${IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: infra/docker/backend/Dockerfile
+      target: web
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    volumes:
+      - storage:/var/www/html/storage:ro
+    networks: [frontend, backend]
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/up"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  app:
+    <<: *backend
+    # The backend network has no internet; the app calls payment and stock APIs.
+    networks: [frontend, backend]
+    depends_on: &after-setup
+      setup:
+        condition: service_completed_successfully
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  worker:
+    <<: *backend
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=300", "--max-time=3600"]
+    networks: [frontend, backend]
+    depends_on: *after-setup
+    stop_grace_period: 5m
+
+  scheduler:
+    <<: *backend
+    command: ["php", "artisan", "schedule:work"]
+    networks: [frontend, backend]
+    depends_on: *after-setup
+
+  setup:
+    <<: *backend
+    command: ["chemnox-setup"]
+    environment:
+      <<: *backend-env
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    restart: "no"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.0.46
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:?Run scripts/init-env first}
+      MYSQL_USER: ${DB_USERNAME:?Run scripts/init-env first}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Run scripts/init-env first}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run scripts/init-env first}
+    volumes:
+      - mysql:/var/lib/mysql
+    networks: [backend]
+    healthcheck:
+      # TCP on purpose: MySQL's first-run setup server only listens on a socket.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4.12-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis:/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
 networks:
-    sail:
-        driver: bridge
+  frontend:
+  backend:
+    internal: true
+
 volumes:
-    sail-mysql:
-        driver: local
-    sail-redis:
-        driver: local
-    sail-elasticsearch:
-        driver: local
+  mysql:
+  redis:
+  storage:
