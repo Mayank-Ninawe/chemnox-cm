@@ -402,4 +402,15 @@ return [
         'sort' => 9,
         'icon' => 'icon-configuration',
     ],
+
+    /**
+     * Dollar Connect ERP Data.
+     */
+    [
+        'key' => 'dollar_connect',
+        'name' => 'Dollar Connect ERP',
+        'route' => 'admin.dollar-connect.index',
+        'sort' => 15,
+        'icon' => 'icon-store',
+    ],
 ];

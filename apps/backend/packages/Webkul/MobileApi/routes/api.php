@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Webkul\MobileApi\Http\Controllers\AttendanceController;
 use Webkul\MobileApi\Http\Controllers\AuthController;
@@ -108,4 +109,29 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Offline Sync
     Route::post('/sync', [SyncController::class, 'sync']);
+
+    // Dollar Connect 90+ Days Overdue (OD) Invoices
+    Route::get('/dollar-connect/overdue', function () {
+        $rows = DB::table('dc_bills')
+            ->where('bill_type', 'receivable')
+            ->where('is_od_90_plus', true)
+            ->orderByDesc('days_overdue')
+            ->limit(200)
+            ->get([
+                'inv_no',
+                'account_code',
+                'account_name',
+                'inv_date',
+                'due_date',
+                'inv_amount',
+                'outstanding_amount',
+                'days_overdue',
+            ]);
+
+        return response()->json([
+            'count' => $rows->count(),
+            'total_overdue' => round((float) $rows->sum('outstanding_amount'), 2),
+            'invoices' => $rows,
+        ]);
+    });
 });
