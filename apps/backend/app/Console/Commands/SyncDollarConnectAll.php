@@ -161,6 +161,9 @@ class SyncDollarConnectAll extends Command
         });
         $this->line(sprintf('  Pending sale orders: %d | Pending purchase orders: %d', count($saleOrders), count($purchaseOrders)));
 
+        $this->info('Mapping Dollar Connect parties and invoices into native Bagisto dashboard...');
+        $this->call('dollar:map-to-dashboard');
+
         $this->info('Dollar Connect full sync complete!');
 
         return self::SUCCESS;
