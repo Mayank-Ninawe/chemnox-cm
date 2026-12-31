@@ -53,7 +53,7 @@
             @if (
                 $order->canInvoice()
                 && bouncer()->hasPermission('sales.invoices.create')
-                && $order->payment->method !== 'paypal_standard'
+                && $order->payment?->method !== 'paypal_standard'
             )
                 @include('admin::sales.invoices.create')
             @endif
@@ -734,7 +734,7 @@
                         <div>
                             <!-- Payment method -->
                             <p class="font-semibold text-gray-800 dark:text-white">
-                                {{ core()->getConfigData('sales.payment_methods.' . $order->payment->method . '.title') }}
+                                {{ $order->payment ? core()->getConfigData('sales.payment_methods.' . $order->payment->method . '.title') : 'N/A' }}
                             </p>
 
                             <p class="text-gray-600 dark:text-gray-300">
@@ -753,7 +753,7 @@
                                 @lang('admin::app.sales.orders.view.currency')
                             </p>
 
-                            @php $additionalDetails = \Webkul\Payment\Payment::getAdditionalDetails($order->payment->method); @endphp
+                            @php $additionalDetails = $order->payment ? \Webkul\Payment\Payment::getAdditionalDetails($order->payment->method) : []; @endphp
 
                             <!-- Additional details -->
                             @if (! empty($additionalDetails))
