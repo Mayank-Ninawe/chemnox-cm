@@ -178,7 +178,7 @@ class SyncDollarConnectProducts extends Command
 
         if ($created > 0 || $updated > 0) {
             $this->info('Reindexing product flat table...');
-            $this->call('indexer:index', ['--type' => 'flat']);
+            $this->call('indexer:index', ['--type' => ['flat']]);
         }
 
         return $failed === 0 ? self::SUCCESS : self::FAILURE;
