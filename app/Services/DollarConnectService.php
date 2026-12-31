@@ -80,6 +80,95 @@ class DollarConnectService
     }
 
     /**
+     * Fetch all accounts / parties / customers from Dollar Connect.
+     */
+    public function fetchAccounts(): array
+    {
+        return $this->get('/accountnameledger');
+    }
+
+    /**
+     * Fetch account groups from Dollar Connect.
+     */
+    public function fetchAccountGroups(): array
+    {
+        return $this->get('/master', ['range' => 'group']);
+    }
+
+    /**
+     * Fetch pending orders (type 12 = sale order, 14 = purchase order).
+     */
+    public function fetchPendingOrders(int $type = 12, ?string $startDate = null, ?string $endDate = null): array
+    {
+        return $this->get('/pendingorder', [
+            'range' => 'all',
+            'mcrange' => 'all',
+            'itemrange' => 'all',
+            'code' => '',
+            'itemrangecode' => '',
+            'type' => $type,
+            'mccode' => '',
+            'startDate' => $startDate ?? '2024-04-01',
+            'endDate' => $endDate ?? now()->toDateString(),
+        ]);
+    }
+
+    /**
+     * Fetch outstanding receivable bills (returns data.rows).
+     */
+    public function fetchBillReceivable(?string $startDate = null, ?string $endDate = null): array
+    {
+        $end = $endDate ?? now()->toDateString();
+
+        $data = $this->get('/billreceivable', [
+            'range' => 'all',
+            'barcode' => '',
+            'mcrange' => '',
+            'itemrange' => '',
+            'name' => 'name',
+            'code' => '',
+            'ageBasis' => '',
+            'itemrangecode' => '',
+            'type' => '',
+            'mccode' => '',
+            'balance' => '',
+            'startDate' => $startDate ?? '2024-04-01',
+            'endDate' => $end,
+            'reportDate' => $end,
+            'partyname' => '',
+            'showUnApVouchers' => 'false',
+            'showPDC' => 'false',
+            'reportName' => '',
+            'showParentGrp' => 'false',
+            'showSalePrice' => 'false',
+            'showItemCode' => 'false',
+            'showStockValue' => 'false',
+            'showMcName' => 'false',
+            'comparewith' => '0',
+            'addTaxRate' => '',
+            'showTaxRate' => 'false',
+        ]);
+
+        return is_array($data['rows'] ?? null) ? $data['rows'] : $data;
+    }
+
+    /**
+     * Fetch bill-wise outstanding statement rows.
+     */
+    public function fetchBillWiseStatement(?string $startDate = null, ?string $endDate = null): array
+    {
+        $end = $endDate ?? now()->toDateString();
+
+        return $this->get('/billwisestatement', [
+            'range' => 'all',
+            'code' => '',
+            'startDate' => $startDate ?? '2024-04-01',
+            'endDate' => $end,
+            'reportDate' => $end,
+        ]);
+    }
+
+    /**
      * Perform a GET request against Dollar Connect and return the `data` array.
      */
     private function get(string $path, array $query = []): array
