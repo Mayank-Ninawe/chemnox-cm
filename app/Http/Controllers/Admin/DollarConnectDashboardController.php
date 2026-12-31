@@ -60,7 +60,7 @@ class DollarConnectDashboardController extends Controller
         $locations = DB::table('dc_locations')->orderBy('name')->get();
         $orders = DB::table('dc_orders')->orderByDesc('order_date')->limit(100)->get();
 
-        return view('admin.dollar-connect.index', compact(
+        return view('admin::dollar-connect.index', compact(
             'tab',
             'search',
             'odOnly',
