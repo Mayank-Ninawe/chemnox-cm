@@ -111,6 +111,14 @@ export async function takePhoto(): Promise<string | null> {
   return `data:${mime};base64,${asset.base64}`;
 }
 
+function normalizeProductsPath(value: string) {
+  const cleaned = value.trim().replace(/^\/+|\/+$/g, '');
+  if (!cleaned) return '/products';
+  return cleaned.startsWith('api/v1/') ? `/${cleaned.slice('api/v1/'.length)}` : `/${cleaned}`;
+}
+
+const PRODUCTS_PATH = normalizeProductsPath(process.env.EXPO_PUBLIC_PRODUCTS_PATH || '/products');
+
 export const api = {
   me: () => apiRequest<User>('/auth/me'),
 
@@ -183,8 +191,11 @@ export const api = {
       body: JSON.stringify(body),
     }),
 
-  products: () => apiRequest<{ products: Product[]; total: number; page: number }>('/products'),
-  searchProducts: (query: string) => apiRequest<{ products: Product[] }>(`/products/search?q=${encodeURIComponent(query)}`),
+  products: () => apiRequest<{ products: Product[]; total: number; page: number }>(PRODUCTS_PATH),
+  productsPage: (page = 1, perPage = 50, signal?: AbortSignal) =>
+    apiRequest<{ products: Product[]; total: number; page: number }>(`${PRODUCTS_PATH}?page=${page}&per_page=${perPage}`, { signal }),
+  searchProducts: (query: string, signal?: AbortSignal) =>
+    apiRequest<{ products: Product[] }>(`${PRODUCTS_PATH}/search?q=${encodeURIComponent(query)}`, { signal }),
 
   orderDetail: (id: number) => apiRequest<{ order: any }>(`/orders/${id}`),
   updateOrder: (id: number, body: any) =>
